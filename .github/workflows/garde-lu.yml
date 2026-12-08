@@ -1,12 +1,13 @@
 # Guardar no GitHub como:  .github/workflows/garde-lu.yml
-# Todos os dias, depois das 8h no Luxemburgo, lê a lista de farmácias de garde
-# da Editus e grava o ficheiro garde-lu.json na raiz do repositório.
+# Todos os dias lê a escala de farmácias de garde em pharmacie.lu (site oficial
+# do Syndicat des pharmaciens luxembourgeois) e grava garde-lu.json na raiz.
+# A escala tem vários dias, por isso a app continua certa mesmo que falhe 1-2 dias.
 name: Farmacias de garde LU
 
 on:
   schedule:
-    - cron: "10 6 * * *"   # 07:10 / 08:10 Luxemburgo (verão / inverno)
-    - cron: "10 7 * * *"   # 08:10 / 09:10 Luxemburgo
+    - cron: "10 6 * * *"
+    - cron: "10 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Ler lista e calcular coordenadas
+      - name: Ler escala e calcular coordenadas
         run: |
           python3 - <<'PY'
           import json, re, time, os, sys, datetime, urllib.request, urllib.parse
@@ -26,35 +27,58 @@ jobs:
           from zoneinfo import ZoneInfo
 
           UA = "FarmaciaServicoPWA/1.0 (+https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "") + ")"
-          def get(url, lang="fr"):
-              req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": lang})
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "fr"})
               return urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
 
-          class Tabela(HTMLParser):
+          BLOCOS = {"p","div","li","h1","h2","h3","h4","h5","h6","br","tr","td","section","article","header","footer","ul","ol"}
+          class Texto(HTMLParser):
               def __init__(self):
-                  super().__init__(); self.linhas = []; self.linha = None; self.cel = None
-              def handle_starttag(self, tag, a):
-                  if tag == "tr": self.linha = []
-                  elif tag in ("td", "th") and self.linha is not None: self.cel = []
-                  elif tag == "br" and self.cel is not None: self.cel.append(" ")
+                  super().__init__(); self.out = []; self.a = None
+              def handle_starttag(self, tag, at):
+                  if tag in BLOCOS: self.out.append("\n")
+                  if tag == "a": self.a = {"href": dict(at).get("href") or "", "txt": []}
               def handle_endtag(self, tag):
-                  if tag in ("td", "th") and self.cel is not None and self.linha is not None:
-                      self.linha.append(re.sub(r"\s+", " ", "".join(self.cel)).strip()); self.cel = None
-                  elif tag == "tr" and self.linha is not None:
-                      self.linhas.append(self.linha); self.linha = None
+                  if tag == "a" and self.a is not None:
+                      t = " ".join("".join(self.a["txt"]).split()); h = self.a["href"]; self.a = None
+                      if h.startswith("tel:"): self.out.append("\n@@TEL " + h[4:] + "\n")
+                      elif t.lower() == "voir": self.out.append("\n@@VOIR " + urllib.parse.urljoin("https://pharmacie.lu/", h) + "\n")
+                      else: self.out.append(t)
+                  if tag in BLOCOS: self.out.append("\n")
               def handle_data(self, d):
-                  if self.cel is not None: self.cel.append(d)
+                  if self.a is not None: self.a["txt"].append(d)
+                  else: self.out.append(d)
 
-          p = Tabela(); p.feed(get("https://www.editus.lu/fr/pharmacies-de-garde"))
-          farm = []
-          for l in p.linhas:
-              if len(l) < 3 or not l[0].lower().startswith("pharmacie"): continue
-              m = re.match(r"^(.*?)[,\s]+(?:L-)?(\d{4})\s+(.+)$", l[1])
-              if not m: continue
-              farm.append({"nome": l[0], "morada": m.group(1).strip(" ,"), "cp": m.group(2),
-                           "local": m.group(3).strip().title(), "tel": l[2]})
-          if not farm:
-              print("Nenhuma farmácia lida - a página mudou? Não altero o ficheiro."); sys.exit(1)
+          p = Texto(); p.feed(get("https://pharmacie.lu/pharmacies/garde"))
+          linhas = [" ".join(l.split()) for l in "".join(p.out).split("\n")]
+          linhas = [l for l in linhas if l]
+
+          def fechar(bloco, dia):
+              tel = next((l[6:].strip() for l in bloco if l.startswith("@@TEL ")), "")
+              url = next((l[7:].strip() for l in bloco if l.startswith("@@VOIR ")), "")
+              txt = [l for l in bloco if not l.startswith("@@")]
+              i = next((k for k, l in enumerate(txt) if re.search(r"\bL-\d{4}\b", l)), None)
+              if i is None or not txt: return None
+              m = re.search(r"^(.*?)[,\s]*L-(\d{4})\s*(.*)$", txt[i])
+              rua, cp, local = m.group(1).strip(" ,"), m.group(2), m.group(3).strip()
+              if not rua and i >= 2: rua = txt[i-1]
+              if not local and i >= 2: local = txt[1]
+              return {"dia": dia, "nome": txt[0], "morada": rua, "cp": cp, "local": local.title(), "tel": tel, "url": url}
+
+          dias, dia, bloco = {}, None, []
+          for l in linhas:
+              m = re.search(r"\b(\d{2})\.(\d{2})\.(\d{4})\b", l)
+              if m and len(l) < 40:
+                  dia = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"; bloco = []; continue
+              if dia is None: continue
+              bloco.append(l)
+              if l.startswith("@@VOIR "):
+                  f = fechar(bloco, dia); bloco = []
+                  if f: dias.setdefault(dia, []).append(f)
+
+          if not dias:
+              print("Nada lido. Início do texto da página para diagnóstico:")
+              print("\n".join(linhas[:150])); sys.exit(1)
 
           cache = {}
           if os.path.exists("coords-lu.json"):
@@ -63,30 +87,32 @@ jobs:
               chave = f"{f['nome']}|{f['morada']}|{f['cp']}"
               if chave in cache: return cache[chave]
               tentativas = [
-                  {"street": f["morada"], "postalcode": f["cp"], "city": f["local"], "countrycodes": "lu"},
-                  {"postalcode": f["cp"], "city": f["local"], "countrycodes": "lu"},
+                  {"street": f["morada"], "postalcode": f["cp"], "city": f["local"]},
+                  {"postalcode": f["cp"], "city": f["local"]},
+                  {"city": f["local"]},
               ]
               for q in tentativas:
-                  q.update({"format": "json", "limit": 1})
+                  q.update({"countrycodes": "lu", "format": "json", "limit": 1})
                   time.sleep(1.2)
                   try:
                       r = json.loads(get("https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(q)))
                   except Exception as e:
-                      print("geocode falhou:", e); r = []
+                      print("geocode falhou:", f["nome"], e); r = []
                   if r:
                       cache[chave] = [round(float(r[0]["lat"]), 5), round(float(r[0]["lon"]), 5)]
                       return cache[chave]
               return None
-          for f in farm:
-              c = geocode(f)
-              if c: f["lat"], f["lon"] = c
+          for lista in dias.values():
+              for f in lista:
+                  c = geocode(f)
+                  if c: f["lat"], f["lon"] = c
+                  del f["dia"]
 
           agora = datetime.datetime.now(ZoneInfo("Europe/Luxembourg"))
-          dia = (agora - datetime.timedelta(hours=8)).date().isoformat()
-          json.dump({"dia": dia, "atualizado": agora.isoformat(timespec="minutes"), "fonte": "editus.lu",
-                     "farmacias": farm}, open("garde-lu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          json.dump({"atualizado": agora.isoformat(timespec="minutes"), "fonte": "pharmacie.lu", "dias": dias},
+                    open("garde-lu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           json.dump(cache, open("coords-lu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-          print(f"{len(farm)} farmácias, turno {dia}")
+          for d, l in sorted(dias.items()): print(d, len(l), "farmácias:", ", ".join(f["nome"] for f in l))
           PY
 
       - name: Guardar no repositório
