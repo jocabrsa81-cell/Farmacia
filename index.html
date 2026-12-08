@@ -147,8 +147,8 @@ function esSlug(a){
 /* ---------- países ---------- */
 const PAISES = {
   lu:{nome:"Luxemburgo", bandeira:"🇱🇺", acoes:g=>[
-      {ic:"📋", t:"Lista completa de hoje (Editus)", s:"Serviço das 8h às 8h do dia seguinte", url:"https://www.editus.lu/fr/pharmacies-de-garde"},
-      {ic:"🌐", t:"pharmacie.lu", s:"Site oficial dos farmacêuticos", url:"https://www.pharmacie.lu/"}
+      {ic:"📋", t:"Escala completa (pharmacie.lu)", s:"Site oficial · serviço das 8h às 8h do dia seguinte", url:"https://pharmacie.lu/pharmacies/garde"},
+      {ic:"🌐", t:"Editus – farmácias de garde", s:"Lista alternativa do dia", url:"https://www.editus.lu/fr/pharmacies-de-garde"}
     ], nota:"À noite as farmácias de serviço parecem fechadas: toca à campainha."},
   fr:{nome:"França", bandeira:"🇫🇷", acoes:g=>[
       {ic:"🔎", t:"Procurar no 3237.fr", s: g&&g.cc==="fr"&&g.cp ? `O teu código postal ${g.cp} fica copiado: é só colar` : "Pesquisa por código postal ou cidade",
@@ -237,8 +237,14 @@ async function carregarLU(){
 }
 function renderLU(){
   const cart = document.getElementById("cartaoLU");
-  if (!dadosLU || !dadosLU.farmacias || !dadosLU.farmacias.length){ cart.hidden = true; return; }
-  let fs = dadosLU.farmacias.map(f=>({...f, d: geo && f.lat ? km(+geo.lat,+geo.lon,f.lat,f.lon) : null}));
+  const hoje = diaServicoLU();
+  let base = null, diaUsado = null;
+  if (dadosLU && dadosLU.dias){
+    if (dadosLU.dias[hoje]) { base = dadosLU.dias[hoje]; diaUsado = hoje; }
+    else { const ks = Object.keys(dadosLU.dias).filter(k=>k<=hoje).sort(); if (ks.length){ diaUsado = ks.pop(); base = dadosLU.dias[diaUsado]; } }
+  } else if (dadosLU && dadosLU.farmacias){ base = dadosLU.farmacias; diaUsado = dadosLU.dia; }
+  if (!base || !base.length){ cart.hidden = true; return; }
+  let fs = base.map(f=>({...f, d: geo && f.lat ? km(+geo.lat,+geo.lon,f.lat,f.lon) : null}));
   const comDist = fs.some(f=>f.d!=null);
   if (comDist) fs.sort((a,b)=>(a.d??1e9)-(b.d??1e9));
   const perto = geo && (geo.cc==="lu" || (comDist && fs[0].d < 40));
@@ -249,18 +255,19 @@ function renderLU(){
   document.getElementById("listaLU").innerHTML = mostrar.map(f=>{
     const q = f.lat ? `geo:${f.lat},${f.lon}?q=${f.lat},${f.lon}(${encodeURIComponent(f.nome)})`
                     : `geo:0,0?q=${encodeURIComponent(f.morada+", "+f.cp+" "+f.local+", Luxembourg")}`;
-    const tel = "tel:+352" + (f.tel||"").replace(/[^0-9]/g,"");
+    const dig = (f.tel||"").replace(/[^0-9+]/g,"");
+    const tel = "tel:" + (dig.startsWith("+") ? dig : dig.startsWith("00") ? "+" + dig.slice(2) : "+352" + dig);
     return `<div class="farm">
       ${f.d!=null ? `<span class="dist">${f.d<10?f.d.toFixed(1):Math.round(f.d)} km</span>` : ""}
       <div class="nome">${f.nome}</div>
       <div class="mor">${f.morada}, ${f.cp} ${f.local}${f.tel?` · ${f.tel}`:""}</div>
-      <div class="botoes"><a class="b1" href="${q}">🧭 Ir</a>${f.tel?`<a class="b2" href="${tel}">📞 Ligar</a>`:""}</div>
+      <div class="botoes"><a class="b1" href="${q}">🧭 Ir</a>${f.tel?`<a class="b2" href="${tel}">📞 Ligar</a>`:(f.url?`<a class="b2" href="${f.url}" target="_blank" rel="noopener">ℹ️ Ver</a>`:"")}</div>
     </div>`;
   }).join("") + (comDist && fs.length>3 ? `<div class="mor" style="margin-top:6px">Linha reta. Há mais ${fs.length-3} de serviço no país (vê «Luxemburgo» em baixo).</div>` : "");
   const av = document.getElementById("avisoLU");
-  if (dadosLU.dia !== diaServicoLU()){
-    const [y,m,d] = (dadosLU.dia||"").split("-");
-    av.textContent = `Atenção: esta lista é do turno de ${d}/${m} e pode já não ser a de agora. Confirma na Editus.`;
+  if (diaUsado !== hoje){
+    const [y,m,d] = (diaUsado||"").split("-");
+    av.textContent = `Atenção: esta lista é do turno de ${d}/${m} e pode já não ser a de agora. Confirma em pharmacie.lu.`;
     av.hidden = false;
   } else av.hidden = true;
 }
