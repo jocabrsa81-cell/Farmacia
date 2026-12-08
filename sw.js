@@ -1,4 +1,4 @@
-const CACHE = "farmacia-servico-v1";
+const CACHE = "farmacia-servico-v2";
 const FICHEIROS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", e => {

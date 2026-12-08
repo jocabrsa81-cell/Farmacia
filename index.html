@@ -24,10 +24,20 @@
   header h1{font-size:1.25rem;margin:0}
   header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
   main{max-width:560px;margin:0 auto;padding:14px}
-  .estado{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:14px}
+  .cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:14px}
+  .cartao h2{font-size:1rem;margin:0 0 10px}
   .estado .linha1{font-weight:600}
   .estado .linha2{color:var(--cinza);font-size:.9rem;margin-top:4px}
   .btn-loc{margin-top:10px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--verde);color:#fff;font-size:1rem;font-weight:600}
+  .farm{border-top:1px solid var(--linha);padding:12px 0}
+  .farm:first-of-type{border-top:0;padding-top:0}
+  .farm .nome{font-weight:700;font-size:1.05rem}
+  .farm .dist{float:right;font-weight:700;color:var(--verde)}
+  .farm .mor{color:var(--cinza);font-size:.92rem;margin:3px 0 8px}
+  .farm .botoes{display:flex;gap:8px}
+  .farm .botoes a{flex:1;text-align:center;text-decoration:none;padding:11px 6px;border-radius:10px;font-weight:600}
+  .b1{background:var(--verde);color:#fff}
+  .b2{background:var(--verde-claro);color:var(--texto)}
   .pais{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;margin-bottom:12px;overflow:hidden}
   .pais.atual{border:2px solid var(--verde)}
   .pais summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;font-weight:600;font-size:1.05rem}
@@ -37,12 +47,15 @@
   .corpo{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
   a.acao{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texto);background:var(--verde-claro);
          border-radius:10px;padding:12px;min-height:52px}
+  a.acao.principal{background:var(--verde);color:#fff}
+  a.acao.principal .s{color:#d8efe1}
   a.acao .ic{font-size:1.3rem;flex:none;width:28px;text-align:center}
   a.acao .t{font-weight:600}
   a.acao .s{display:block;font-size:.8rem;color:var(--cinza);font-weight:400;margin-top:2px}
   .nota{font-size:.82rem;color:var(--aviso);background:var(--aviso-fundo);border-radius:8px;padding:8px 10px}
-  .extra{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px;margin-top:4px}
-  .extra h2{font-size:1rem;margin:0 0 8px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1f1d;color:#fff;padding:10px 16px;border-radius:20px;
+         font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+  .toast.on{opacity:1}
   footer{color:var(--cinza);font-size:.78rem;text-align:center;padding:10px 16px 24px}
 </style>
 </head>
@@ -56,21 +69,27 @@
 </header>
 
 <main>
-  <div class="estado" id="estado">
+  <div class="cartao estado">
     <div class="linha1" id="estado1">A obter a tua localização…</div>
-    <div class="linha2" id="estado2">Serve para pôr o teu país no topo e abrir a pesquisa já na tua zona.</div>
+    <div class="linha2" id="estado2"></div>
     <button class="btn-loc" id="btnLoc" hidden>Tentar outra vez</button>
+  </div>
+
+  <div class="cartao" id="cartaoLU" hidden>
+    <h2 id="tituloLU">🇱🇺 De serviço agora no Luxemburgo</h2>
+    <div id="listaLU"></div>
+    <div class="nota" id="avisoLU" hidden></div>
   </div>
 
   <div id="lista"></div>
 
-  <div class="extra">
-    <h2>Mapa (todas as farmácias)</h2>
+  <div class="cartao">
+    <h2>Outras opções</h2>
     <div class="corpo" style="padding:0">
       <a class="acao" id="lnkMapa" href="geo:0,0?q=farm%C3%A1cia">
         <span class="ic">🗺️</span>
         <span><span class="t">Farmácias perto de mim</span>
-        <span class="s">Abre a app de mapas. Não diz qual está de serviço — usa isto só para chegar lá.</span></span>
+        <span class="s">Abre a app de mapas. Não diz qual está de serviço.</span></span>
       </a>
       <a class="acao" href="tel:112">
         <span class="ic">🚑</span>
@@ -81,128 +100,211 @@
   </div>
 </main>
 
-<footer>Os horários de serviço mudam à última hora. Confirma sempre por telefone antes de fazer a viagem, sobretudo à noite.</footer>
+<div class="toast" id="toast"></div>
+<footer>Os horários de serviço mudam à última hora. Liga antes de ir, sobretudo à noite.</footer>
 
 <script>
+/* ---------- utilitários ---------- */
+const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function km(a,b,c,d){const R=6371,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);
+  const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("on"),3500);}
+async function copiar(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){return false;}}
+
+/* ---------- Portugal: distrito -> página direta ---------- */
+const PT_DISTRITOS = ["aveiro","beja","braga","braganca","castelo branco","coimbra","evora","faro","guarda","leiria","lisboa",
+  "portalegre","porto","santarem","setubal","viana do castelo","vila real","viseu"];
+function ptSlug(a){
+  for (const k of ["state_district","county","province","state","municipality","city","town"]){
+    const n = norm(a[k]).replace(/^distrito de /,"");
+    if (PT_DISTRITOS.includes(n)) return n.replace(/ /g,"_");
+  }
+  return null;
+}
+
+/* ---------- Espanha: província -> página direta ---------- */
+const ES_PROV = {
+  "a coruna":"a-coruna","la coruna":"a-coruna","coruna":"a-coruna","albacete":"albacete","alicante":"alicante","alacant":"alicante",
+  "almeria":"almeria","alava":"araba-alava","araba":"araba-alava","araba alava":"araba-alava","asturias":"asturias","principado de asturias":"asturias",
+  "avila":"avila","badajoz":"badajoz","baleares":"baleares","islas baleares":"baleares","illes balears":"baleares","barcelona":"barcelona",
+  "bizkaia":"bizkaia","vizcaya":"bizkaia","burgos":"burgos","caceres":"caceres","cadiz":"cadiz","cantabria":"cantabria",
+  "castellon":"castellon","castello":"castellon","castellon de la plana":"castellon","ceuta":"ceuta","ciudad real":"ciudad-real",
+  "cordoba":"cordoba","cuenca":"cuenca","gipuzkoa":"gipuzkoa","guipuzcoa":"gipuzkoa","girona":"girona","gerona":"girona",
+  "granada":"granada","guadalajara":"guadalajara","huelva":"huelva","huesca":"huesca","jaen":"jaen","la rioja":"la-rioja",
+  "las palmas":"las-palmas","leon":"leon","lleida":"lleida","lerida":"lleida","lugo":"lugo","madrid":"madrid","comunidad de madrid":"madrid",
+  "malaga":"malaga","melilla":"melilla","murcia":"murcia","region de murcia":"murcia","navarra":"navarra","nafarroa":"navarra",
+  "comunidad foral de navarra":"navarra","ourense":"ourense","orense":"ourense","palencia":"palencia","pontevedra":"pontevedra",
+  "salamanca":"salamanca","segovia":"segovia","sevilla":"sevilla","soria":"soria","tarragona":"tarragona","santa cruz de tenerife":"tenerife",
+  "tenerife":"tenerife","teruel":"teruel","toledo":"toledo","valencia":"valencia","zamora":"zamora","valladolid":"valladolid","zaragoza":"zaragoza"
+};
+function esSlug(a){
+  for (const k of ["province","state_district","county","state"]){
+    const s = ES_PROV[norm(a[k])]; if (s) return s;
+  }
+  return null;
+}
+
+/* ---------- países ---------- */
 const PAISES = {
-  lu:{nome:"Luxemburgo", bandeira:"🇱🇺", acoes:[
-      {ic:"🌐", t:"pharmacie.lu", s:"Site oficial do sindicato dos farmacêuticos", url:()=> "https://www.pharmacie.lu/"},
-      {ic:"📋", t:"Editus – farmácias de garde hoje", s:"Lista do dia (serviço das 8h às 8h do dia seguinte)", url:()=> "https://www.editus.lu/fr/pharmacies-de-garde"}
-    ], nota:"À noite, as farmácias de serviço parecem fechadas: toca à campainha e atendem ao postigo."},
-  fr:{nome:"França", bandeira:"🇫🇷", acoes:[
-      {ic:"🌐", t:"3237.fr (Résogardes)", s:"Pesquisa por código postal ou localização", url:()=> "https://www.3237.fr/"},
-      {ic:"📞", t:"Ligar 3237", s:"Pago (cerca de 0,35 €/min)", url:()=> "tel:3237"}
-    ], nota:"Muitas vezes o site não mostra a morada «por segurança» e só resta ligar para o 3237. Num número estrangeiro, pode não funcionar."},
-  de:{nome:"Alemanha", bandeira:"🇩🇪", acoes:[
-      {ic:"🌐", t:"aponet.de – Notdienstsuche", s:"Dados oficiais da Bundesapothekerkammer", url:(g)=> "https://www.aponet.de/apotheke/notdienstsuche" + (g && g.cc==="de" && g.cp ? "/" + encodeURIComponent(g.cp) : "")},
-      {ic:"📞", t:"Ligar 22833 (telemóvel)", s:"Até 0,69 €/min", url:()=> "tel:22833"},
-      {ic:"☎️", t:"Ligar 0800 00 22833 (rede fixa)", s:"Grátis a partir de um telefone fixo alemão", url:()=> "tel:08000022833"}
-    ], nota:"O 22833 é um número curto alemão: com um cartão estrangeiro em roaming pode não ligar. Nesse caso, usa o site."},
-  be:{nome:"Bélgica", bandeira:"🇧🇪", acoes:[
-      {ic:"🌐", t:"pharmacie.be", s:"Site da Associação Farmacêutica Belga (pesquisa por morada)", url:()=> "https://www.pharmacie.be/"},
-      {ic:"📞", t:"Ligar 0903 99 000", s:"1,50 €/min", url:()=> "tel:090399000"}
-    ], nota:"Depois das 22h, na Bélgica é preciso ligar antes de ir à farmácia de serviço."},
-  es:{nome:"Espanha", bandeira:"🇪🇸", acoes:[
-      {ic:"🌐", t:"farmaceuticos.com – Farmacias de guardia", s:"Consejo General de Colegios Farmacéuticos", url:()=> "https://www.farmaceuticos.com/farmacias-de-guardia/"}
-    ], nota:"Em Espanha os turnos de serviço são organizados por cada província. O site encaminha para o colégio da tua zona."},
-  pt:{nome:"Portugal", bandeira:"🇵🇹", acoes:[
-      {ic:"🌐", t:"farmaciasdeservico.net", s:"Escalas de serviço de todo o país", url:()=> "https://www.farmaciasdeservico.net/"},
-      {ic:"📞", t:"Ligar 1400", s:"Linha das farmácias (ANF), indica a farmácia de serviço mais próxima", url:()=> "tel:1400"}
-    ], nota:"O 1400 é um número curto português e pode não funcionar a partir de um cartão estrangeiro."}
+  lu:{nome:"Luxemburgo", bandeira:"🇱🇺", acoes:g=>[
+      {ic:"📋", t:"Lista completa de hoje (Editus)", s:"Serviço das 8h às 8h do dia seguinte", url:"https://www.editus.lu/fr/pharmacies-de-garde"},
+      {ic:"🌐", t:"pharmacie.lu", s:"Site oficial dos farmacêuticos", url:"https://www.pharmacie.lu/"}
+    ], nota:"À noite as farmácias de serviço parecem fechadas: toca à campainha."},
+  fr:{nome:"França", bandeira:"🇫🇷", acoes:g=>[
+      {ic:"🔎", t:"Procurar no 3237.fr", s: g&&g.cc==="fr"&&g.cp ? `O teu código postal ${g.cp} fica copiado: é só colar` : "Pesquisa por código postal ou cidade",
+       url:"https://www.3237.fr/", copia: g&&g.cc==="fr"?g.cp:null},
+      {ic:"📞", t:"Ligar 3237", s:"Pago (cerca de 0,35 €/min)", url:"tel:3237"}
+    ], nota:"Muitas vezes o site esconde a morada por segurança: nesse caso, liga para o 3237."},
+  de:{nome:"Alemanha", bandeira:"🇩🇪", acoes:g=>[
+      {ic:"🔎", t: g&&g.cc==="de"&&g.cp ? `Notdienst em ${g.cp}` : "aponet.de – Notdienstsuche",
+       s: g&&g.cc==="de"&&g.cp ? "Abre a lista já na tua zona" : "Dados oficiais da Bundesapothekerkammer",
+       url:"https://www.aponet.de/apotheke/notdienstsuche" + (g&&g.cc==="de"&&g.cp ? "/"+encodeURIComponent(g.cp) : "")},
+      {ic:"📞", t:"Ligar 22833 (telemóvel)", s:"Até 0,69 €/min", url:"tel:22833"}
+    ], nota:"O 22833 pode não funcionar com um cartão estrangeiro."},
+  be:{nome:"Bélgica", bandeira:"🇧🇪", acoes:g=>[
+      {ic:"🔎", t:"Procurar em pharmacie.be", s: g&&g.cc==="be"&&g.cp ? `O teu código postal ${g.cp} fica copiado. Ou toca em «Utiliser ma localisation»` : "Toca em «Utiliser ma localisation»",
+       url:"https://www.pharmacie.be/PharmacySearch", copia: g&&g.cc==="be"?g.cp:null},
+      {ic:"📞", t:"Ligar 0903 99 000", s:"1,50 €/min", url:"tel:090399000"}
+    ], nota:"Depois das 22h, liga antes de ir à farmácia de serviço."},
+  es:{nome:"Espanha", bandeira:"🇪🇸", acoes:g=>{
+      const sl = g && g.cc==="es" ? g.slugES : null;
+      return [{ic:"🔎", t: sl ? `Farmacias de guardia: ${g.provES}` : "farmaceuticos.com – Farmacias de guardia",
+               s: sl ? "Abre já a tua província" : "Escolhe a província na página",
+               url:"https://www.farmaceuticos.com/farmacias-de-guardia/" + (sl ? sl + "/" : "")}];
+    }, nota:"Em Espanha os turnos são organizados por província."},
+  pt:{nome:"Portugal", bandeira:"🇵🇹", acoes:g=>{
+      const sl = g && g.cc==="pt" ? g.slugPT : null;
+      return [{ic:"🔎", t: sl ? `Farmácias de serviço: distrito de ${g.distPT}` : "farmaciasdeservico.net",
+               s: sl ? "Abre já o teu distrito" : "Escalas de todo o país",
+               url:"https://www.farmaciasdeservico.net/" + (sl ? "localidade/" + sl : "")},
+              {ic:"📞", t:"Ligar 1400", s:"Linha das farmácias: diz-te a de serviço mais próxima", url:"tel:1400"}];
+    }, nota:"O 1400 pode não funcionar com um cartão estrangeiro."}
 };
 const ORDEM = ["lu","fr","de","be","es","pt"];
-let geo = null; // {cc, cp, lat, lon, local}
+let geo = null;
 
-function render(){
+function renderPaises(){
   const lista = document.getElementById("lista");
   lista.innerHTML = "";
-  const ordem = geo && PAISES[geo.cc] ? [geo.cc, ...ORDEM.filter(c=>c!==geo.cc)] : ORDEM;
+  const temPais = geo && PAISES[geo.cc];
+  const ordem = temPais ? [geo.cc, ...ORDEM.filter(c=>c!==geo.cc)] : ORDEM;
   ordem.forEach(cc=>{
-    const p = PAISES[cc];
-    const atual = geo && geo.cc === cc;
+    const p = PAISES[cc], atual = temPais && geo.cc===cc;
     const d = document.createElement("details");
     d.className = "pais" + (atual ? " atual" : "");
-    if (atual || !geo || !PAISES[geo.cc]) d.open = atual;
+    d.open = atual && cc!=="lu";
     d.innerHTML = `<summary><span class="bandeira">${p.bandeira}</span>${p.nome}${atual?'<span class="tag">Estás aqui</span>':''}</summary>`;
-    const corpo = document.createElement("div");
-    corpo.className = "corpo";
-    p.acoes.forEach(a=>{
+    const corpo = document.createElement("div"); corpo.className = "corpo";
+    p.acoes(geo).forEach((a,i)=>{
       const el = document.createElement("a");
-      el.className = "acao";
-      const href = a.url(geo);
-      el.href = href;
-      if (href.startsWith("http")) { el.target = "_blank"; el.rel = "noopener"; }
+      el.className = "acao" + (atual && i===0 ? " principal" : "");
+      el.href = a.url;
+      if (a.url.startsWith("http")){ el.target="_blank"; el.rel="noopener"; }
+      if (a.copia){
+        el.addEventListener("click", async ev=>{
+          ev.preventDefault();
+          const ok = await copiar(a.copia);
+          toast(ok ? `Código postal ${a.copia} copiado: cola-o no campo de pesquisa` : `Escreve o código postal ${a.copia}`);
+          setTimeout(()=>window.open(a.url,"_blank","noopener"), 600);
+        });
+      }
       el.innerHTML = `<span class="ic">${a.ic}</span><span><span class="t">${a.t}</span><span class="s">${a.s}</span></span>`;
       corpo.appendChild(el);
     });
-    if (p.nota){
-      const n = document.createElement("div");
-      n.className = "nota"; n.textContent = p.nota;
-      corpo.appendChild(n);
-    }
-    d.appendChild(corpo);
-    lista.appendChild(d);
+    if (p.nota){ const n=document.createElement("div"); n.className="nota"; n.textContent=p.nota; corpo.appendChild(n); }
+    d.appendChild(corpo); lista.appendChild(d);
   });
 }
 
-function estado(l1, l2, mostrarBtn){
-  document.getElementById("estado1").textContent = l1;
-  document.getElementById("estado2").textContent = l2 || "";
-  document.getElementById("btnLoc").hidden = !mostrarBtn;
+/* ---------- Luxemburgo: lista direta (garde-lu.json gerado pela GitHub Action) ---------- */
+let dadosLU = null;
+function diaServicoLU(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Luxembourg",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"})
+    .formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const d = new Date(Date.UTC(+p.year, +p.month-1, +p.day));
+  if (+p.hour < 8) d.setUTCDate(d.getUTCDate()-1);
+  return d.toISOString().slice(0,10);
 }
-
-async function reverse(lat, lon){
-  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=14&addressdetails=1&accept-language=pt`;
-  const r = await fetch(url, {headers:{"Accept":"application/json"}});
-  if (!r.ok) throw new Error("reverse " + r.status);
-  const j = await r.json();
-  const a = j.address || {};
-  return {
-    cc: (a.country_code || "").toLowerCase(),
-    cp: (a.postcode || "").replace(/^L-/i,"").trim(),
-    local: a.city || a.town || a.village || a.municipality || a.county || "",
-    pais: a.country || ""
-  };
-}
-
-function localizar(){
-  if (!("geolocation" in navigator)){
-    estado("Este telemóvel não dá a localização.", "Escolhe o país abaixo.", false);
-    render(); return;
+async function carregarLU(){
+  try{
+    const r = await fetch("garde-lu.json?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) throw 0;
+    dadosLU = await r.json();
+  }catch(e){
+    try{ const r = await caches.match("garde-lu.json"); if (r) dadosLU = await r.json(); }catch(_){}
   }
-  estado("A obter a tua localização…", "", false);
+  renderLU();
+}
+function renderLU(){
+  const cart = document.getElementById("cartaoLU");
+  if (!dadosLU || !dadosLU.farmacias || !dadosLU.farmacias.length){ cart.hidden = true; return; }
+  let fs = dadosLU.farmacias.map(f=>({...f, d: geo && f.lat ? km(+geo.lat,+geo.lon,f.lat,f.lon) : null}));
+  const comDist = fs.some(f=>f.d!=null);
+  if (comDist) fs.sort((a,b)=>(a.d??1e9)-(b.d??1e9));
+  const perto = geo && (geo.cc==="lu" || (comDist && fs[0].d < 40));
+  // mostra no topo se estás no LU ou a menos de 40 km de uma farmácia de serviço luxemburguesa
+  cart.hidden = !(perto || !geo);
+  const mostrar = comDist ? fs.slice(0,3) : fs;
+  document.getElementById("tituloLU").textContent = comDist ? "🇱🇺 Mais perto de ti, de serviço agora" : "🇱🇺 De serviço hoje no Luxemburgo";
+  document.getElementById("listaLU").innerHTML = mostrar.map(f=>{
+    const q = f.lat ? `geo:${f.lat},${f.lon}?q=${f.lat},${f.lon}(${encodeURIComponent(f.nome)})`
+                    : `geo:0,0?q=${encodeURIComponent(f.morada+", "+f.cp+" "+f.local+", Luxembourg")}`;
+    const tel = "tel:+352" + (f.tel||"").replace(/[^0-9]/g,"");
+    return `<div class="farm">
+      ${f.d!=null ? `<span class="dist">${f.d<10?f.d.toFixed(1):Math.round(f.d)} km</span>` : ""}
+      <div class="nome">${f.nome}</div>
+      <div class="mor">${f.morada}, ${f.cp} ${f.local}${f.tel?` · ${f.tel}`:""}</div>
+      <div class="botoes"><a class="b1" href="${q}">🧭 Ir</a>${f.tel?`<a class="b2" href="${tel}">📞 Ligar</a>`:""}</div>
+    </div>`;
+  }).join("") + (comDist && fs.length>3 ? `<div class="mor" style="margin-top:6px">Linha reta. Há mais ${fs.length-3} de serviço no país (vê «Luxemburgo» em baixo).</div>` : "");
+  const av = document.getElementById("avisoLU");
+  if (dadosLU.dia !== diaServicoLU()){
+    const [y,m,d] = (dadosLU.dia||"").split("-");
+    av.textContent = `Atenção: esta lista é do turno de ${d}/${m} e pode já não ser a de agora. Confirma na Editus.`;
+    av.hidden = false;
+  } else av.hidden = true;
+}
+
+/* ---------- localização ---------- */
+function estado(l1,l2,btn){document.getElementById("estado1").textContent=l1;document.getElementById("estado2").textContent=l2||"";document.getElementById("btnLoc").hidden=!btn;}
+async function reverse(lat,lon,lang){
+  const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=14&addressdetails=1&accept-language=${lang}`);
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).address || {};
+}
+function localizar(){
+  if (!("geolocation" in navigator)){ estado("Este telemóvel não dá a localização.","Escolhe o país abaixo.",false); renderPaises(); renderLU(); return; }
+  estado("A obter a tua localização…","",false);
   navigator.geolocation.getCurrentPosition(async pos=>{
     const lat = pos.coords.latitude.toFixed(5), lon = pos.coords.longitude.toFixed(5);
     document.getElementById("lnkMapa").href = `geo:${lat},${lon}?q=farm%C3%A1cia`;
     try{
-      const r = await reverse(lat, lon);
-      geo = {lat, lon, ...r};
-      if (PAISES[r.cc]){
-        estado(`${PAISES[r.cc].bandeira} ${r.local || r.pais}${r.cp ? " · " + r.cp : ""}`,
-               "Toca num botão para abrir o site oficial ou ligar.", true);
-      } else {
-        estado(`Estás em: ${r.pais || "país desconhecido"}`, "Este país não está na lista. Usa o mapa em baixo.", true);
-      }
-      try{ localStorage.setItem("ultimoGeo", JSON.stringify(geo)); }catch(e){}
+      const a = await reverse(lat,lon,"pt");
+      const cc = (a.country_code||"").toLowerCase();
+      geo = {lat, lon, cc, cp:(a.postcode||"").replace(/^L-/i,"").trim(),
+             local: a.city||a.town||a.village||a.municipality||a.county||"", pais:a.country||""};
+      if (cc==="pt"){ geo.slugPT = ptSlug(a); if (geo.slugPT) geo.distPT = geo.slugPT.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()); }
+      if (cc==="es"){ try{ const ae = await reverse(lat,lon,"es"); geo.slugES = esSlug(ae); geo.provES = ae.province||ae.state_district||ae.county||""; }catch(_){} }
+      try{ localStorage.setItem("ultimoGeo", JSON.stringify(geo)); }catch(_){}
+      estado(PAISES[cc] ? `${PAISES[cc].bandeira} ${geo.local||geo.pais}${geo.cp?" · "+geo.cp:""}` : `Estás em: ${geo.pais||"país desconhecido"}`,
+             PAISES[cc] ? "" : "Este país não está na lista. Usa o mapa em baixo.", true);
     }catch(e){
-      estado("Não consegui saber o país (sem rede?).", "Mostro o último país conhecido, se houver.", true);
-      try{ const g = JSON.parse(localStorage.getItem("ultimoGeo")||"null"); if (g) geo = g; }catch(_){}
+      try{ const g = JSON.parse(localStorage.getItem("ultimoGeo")||"null"); if (g) geo = {...g, lat, lon}; }catch(_){}
+      estado("Sem rede para saber o país.", geo ? "Uso o último país conhecido." : "Escolhe o país abaixo.", true);
     }
     document.getElementById("btnLoc").textContent = "Atualizar localização";
-    render();
-  }, err=>{
-    estado("Sem acesso à localização.", "Ativa a localização para esta app, ou escolhe o país abaixo.", true);
-    render();
+    renderPaises(); renderLU();
+  }, ()=>{
+    estado("Sem acesso à localização.","Ativa a localização para esta app, ou escolhe o país abaixo.",true);
+    renderPaises(); renderLU();
   }, {enableHighAccuracy:false, timeout:15000, maximumAge:300000});
 }
 
 document.getElementById("btnLoc").addEventListener("click", localizar);
-render();
+renderPaises();
+carregarLU();
 localizar();
-
-if ("serviceWorker" in navigator){
-  window.addEventListener("load", ()=> navigator.serviceWorker.register("sw.js").catch(()=>{}));
-}
+if ("serviceWorker" in navigator) window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
