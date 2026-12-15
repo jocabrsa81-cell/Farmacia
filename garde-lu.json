@@ -1,99 +1,7 @@
 {
- "atualizado": "2026-12-15T02:26+01:00",
+ "atualizado": "2026-12-15T14:52+01:00",
  "fonte": "pharmacie.lu",
  "dias": {
-  "2026-12-14": [
-   {
-    "nome": "Pharmacie du Trèfle",
-    "morada": "BP 7",
-    "cp": "3201",
-    "local": "Bettembourg",
-    "tel": "",
-    "url": "https://pharmacie.lu/pharmacie/pharmacie-du-trefle",
-    "lat": 49.57497,
-    "lon": 6.11224
-   },
-   {
-    "nome": "Pharmacie du Bridel",
-    "morada": "2 rue de l'Ecole",
-    "cp": "8128",
-    "local": "Bridel",
-    "tel": "",
-    "url": "https://pharmacie.lu/pharmacie/pharmacie-du-bridel",
-    "lat": 49.65953,
-    "lon": 6.07841
-   },
-   {
-    "nome": "Pharmacie Maitry",
-    "morada": "114 rue de l'Alzette",
-    "cp": "4010",
-    "local": "Esch-Sur-Alzette",
-    "tel": "",
-    "url": "https://pharmacie.lu/pharmacie/pharmacie-maitry",
-    "lat": 49.49296,
-    "lon": 5.97822
-   },
-   {
-    "nome": "Pharmacie Nordstad",
-    "morada": "8 route d'Ettelbruck",
-    "cp": "9160",
-    "local": "Ingeldorf",
-    "tel": "",
-    "url": "https://pharmacie.lu/pharmacie/pharmacie-nordstad",
-    "lat": 49.85124,
-    "lon": 6.1273
-   },
-   {
-    "nome": "Pharmacie de Lamadelaine",
-    "morada": "18 rue de la Providence",
-    "cp": "4885",
-    "local": "Lamadelaine",
-    "tel": "",
-    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-lamadelaine",
-    "lat": 49.54679,
-    "lon": 5.85647
-   },
-   {
-    "nome": "Pharmacie Goedert",
-    "morada": "32 Grand-Rue",
-    "cp": "1660",
-    "local": "Luxembourg",
-    "tel": "",
-    "url": "https://pharmacie.lu/pharmacie/pharmacie-goedert",
-    "lat": 49.61214,
-    "lon": 6.1304
-   },
-   {
-    "nome": "Pharmacie de Mondorf",
-    "morada": "45, avenue François Clément",
-    "cp": "5612",
-    "local": "Mondorf-Les-Bains",
-    "tel": "",
-    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-mondorf",
-    "lat": 49.51356,
-    "lon": 6.27373
-   },
-   {
-    "nome": "Pharmacie de Wasserbillig",
-    "morada": "14 route d'Echternach",
-    "cp": "6617",
-    "local": "Wasserbillig",
-    "tel": "",
-    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-wasserbillig",
-    "lat": 49.71482,
-    "lon": 6.50135
-   },
-   {
-    "nome": "Pharmacie de Weiswampach",
-    "morada": "67, Gruuss-Strooss",
-    "cp": "9991",
-    "local": "Weiswampach",
-    "tel": "",
-    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-weiswampach",
-    "lat": 50.14313,
-    "lon": 6.06957
-   }
-  ],
   "2026-12-15": [
    {
     "nome": "Pharmacie du Trèfle",
@@ -184,6 +92,190 @@
     "url": "https://pharmacie.lu/pharmacie/pharmacie-de-weiswampach",
     "lat": 50.14313,
     "lon": 6.06957
+   }
+  ],
+  "2026-12-16": [
+   {
+    "nome": "Pharmacie Kaiser Michèle",
+    "morada": "143 route d'Esch",
+    "cp": "4450",
+    "local": "Belvaux",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-belvaux",
+    "lat": 49.51088,
+    "lon": 5.93393
+   },
+   {
+    "nome": "Pharmacie de Capellen",
+    "morada": "17 rue du Kiem",
+    "cp": "8328",
+    "local": "Capellen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-capellen",
+    "lat": 49.64365,
+    "lon": 5.99109
+   },
+   {
+    "nome": "Pharmacie Fousbann",
+    "morada": "2A, rue Batty Weber",
+    "cp": "4684",
+    "local": "Differdange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-fousbann",
+    "lat": 49.51981,
+    "lon": 5.89897
+   },
+   {
+    "nome": "Pharmacie Isabelle Gillain",
+    "morada": "2, rue du Commerce",
+    "cp": "3450",
+    "local": "Dudelange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-gillain",
+    "lat": 49.4793,
+    "lon": 6.08546
+   },
+   {
+    "nome": "Pharmacie Petry",
+    "morada": "15, GRAND-RUE",
+    "cp": "9050",
+    "local": "Ettelbrück",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-petry",
+    "lat": 49.84591,
+    "lon": 6.0985
+   },
+   {
+    "nome": "Pharmacie de la Liberté",
+    "morada": "48 avenue de la Liberté",
+    "cp": "1930",
+    "local": "Luxembourg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-la-liberte",
+    "lat": 49.60284,
+    "lon": 6.1314
+   },
+   {
+    "nome": "Pharmacie de Clervaux",
+    "morada": "MARBUERGERSTROOSS, 1",
+    "cp": "9764",
+    "local": "Marnach",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-clervaux",
+    "lat": 50.05168,
+    "lon": 6.07215
+   },
+   {
+    "nome": "Pharmacie Centrale Mersch",
+    "morada": "18, PLACE ST. MICHEL",
+    "cp": "7556",
+    "local": "Mersch",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-centrale-de-mersch",
+    "lat": 49.74691,
+    "lon": 6.10392
+   },
+   {
+    "nome": "Pharmacie Syrdall",
+    "morada": "69 rue Principale",
+    "cp": "5367",
+    "local": "Schuttrange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-syrdall",
+    "lat": 49.62116,
+    "lon": 6.26618
+   }
+  ],
+  "2026-12-17": [
+   {
+    "nome": "Pharmacie de Capellen",
+    "morada": "17 rue du Kiem",
+    "cp": "8328",
+    "local": "Capellen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-capellen",
+    "lat": 49.64365,
+    "lon": 5.99109
+   },
+   {
+    "nome": "Pharmacie Fousbann",
+    "morada": "2A, rue Batty Weber",
+    "cp": "4684",
+    "local": "Differdange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-fousbann",
+    "lat": 49.51981,
+    "lon": 5.89897
+   },
+   {
+    "nome": "Pharmacie Isabelle Gillain",
+    "morada": "2, rue du Commerce",
+    "cp": "3450",
+    "local": "Dudelange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-gillain",
+    "lat": 49.4793,
+    "lon": 6.08546
+   },
+   {
+    "nome": "Pharmacie Maitry",
+    "morada": "114 rue de l'Alzette",
+    "cp": "4010",
+    "local": "Esch-Sur-Alzette",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-maitry",
+    "lat": 49.49296,
+    "lon": 5.97822
+   },
+   {
+    "nome": "Pharmacie Petry",
+    "morada": "15, GRAND-RUE",
+    "cp": "9050",
+    "local": "Ettelbrück",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-petry",
+    "lat": 49.84591,
+    "lon": 6.0985
+   },
+   {
+    "nome": "Pharmacie Ginkgo",
+    "morada": "3, Val Ste Croix",
+    "cp": "1371",
+    "local": "Luxembourg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-ginkgo",
+    "lat": 49.61309,
+    "lon": 6.11586
+   },
+   {
+    "nome": "Pharmacie de Clervaux",
+    "morada": "MARBUERGERSTROOSS, 1",
+    "cp": "9764",
+    "local": "Marnach",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-clervaux",
+    "lat": 50.05168,
+    "lon": 6.07215
+   },
+   {
+    "nome": "Pharmacie Centrale Mersch",
+    "morada": "18, PLACE ST. MICHEL",
+    "cp": "7556",
+    "local": "Mersch",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-centrale-de-mersch",
+    "lat": 49.74691,
+    "lon": 6.10392
+   },
+   {
+    "nome": "Pharmacie Syrdall",
+    "morada": "69 rue Principale",
+    "cp": "5367",
+    "local": "Schuttrange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-syrdall",
+    "lat": 49.62116,
+    "lon": 6.26618
    }
   ]
  }
