@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T13:54+01:00",
+ "atualizado": "2026-12-26T22:42+01:00",
  "fonte": "pharmacie.lu",
  "dias": {
   "2026-12-26": [
@@ -204,6 +204,190 @@
     "url": "https://pharmacie.lu/pharmacie/pharmacie-helperknapp",
     "lat": 49.71932,
     "lon": 6.00511
+   }
+  ],
+  "2026-12-28": [
+   {
+    "nome": "Hesper Apdikt",
+    "morada": "9, rue Albert Bousser",
+    "cp": "5894",
+    "local": "Alzingen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/hesperapdikt",
+    "lat": 49.57079,
+    "lon": 6.16211
+   },
+   {
+    "nome": "Pharmacie Kaiser Michèle",
+    "morada": "143 route d'Esch",
+    "cp": "4450",
+    "local": "Belvaux",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-belvaux",
+    "lat": 49.51088,
+    "lon": 5.93393
+   },
+   {
+    "nome": "Pharmacie Pesoni",
+    "morada": "25 avenue Gr.-D.Charlotte",
+    "cp": "3441",
+    "local": "Dudelange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-pesoni",
+    "lat": 49.47991,
+    "lon": 6.0894
+   },
+   {
+    "nome": "Pharmacie Goebel",
+    "morada": "121, ROUTE DE LUXEMBOURG",
+    "cp": "6562",
+    "local": "Echternach",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-goebel",
+    "lat": 49.80524,
+    "lon": 6.40549
+   },
+   {
+    "nome": "Pharmacie Thilges",
+    "morada": "BP 49",
+    "cp": "9001",
+    "local": "Ettelbrück",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-thilges",
+    "lat": 49.8508,
+    "lon": 6.08975
+   },
+   {
+    "nome": "Pharmacie de Kehlen",
+    "morada": "2a, rue de Nospelt",
+    "cp": "8283",
+    "local": "Kehlen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-kehlen",
+    "lat": 49.67065,
+    "lon": 6.03529
+   },
+   {
+    "nome": "Pharmacie de Belair",
+    "morada": "14 avenue du X Septembre",
+    "cp": "2550",
+    "local": "Luxembourg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-belair",
+    "lat": 49.61128,
+    "lon": 6.1298
+   },
+   {
+    "nome": "Pharmacie de Soleuvre",
+    "morada": "2 rue Emile Mayrisch",
+    "cp": "4470",
+    "local": "Soleuvre",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-soleuvre",
+    "lat": 49.52323,
+    "lon": 5.93215
+   },
+   {
+    "nome": "Pharmacie Grotenrath",
+    "morada": "25 rue des Tondeurs",
+    "cp": "9570",
+    "local": "Wiltz",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-grotenrath",
+    "lat": 49.96548,
+    "lon": 5.9356
+   }
+  ],
+  "2026-12-29": [
+   {
+    "nome": "Hesper Apdikt",
+    "morada": "9, rue Albert Bousser",
+    "cp": "5894",
+    "local": "Alzingen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/hesperapdikt",
+    "lat": 49.57079,
+    "lon": 6.16211
+   },
+   {
+    "nome": "Pharmacie Pesoni",
+    "morada": "25 avenue Gr.-D.Charlotte",
+    "cp": "3441",
+    "local": "Dudelange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-pesoni",
+    "lat": 49.47991,
+    "lon": 6.0894
+   },
+   {
+    "nome": "Pharmacie Goebel",
+    "morada": "121, ROUTE DE LUXEMBOURG",
+    "cp": "6562",
+    "local": "Echternach",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-goebel",
+    "lat": 49.80524,
+    "lon": 6.40549
+   },
+   {
+    "nome": "Pharmacie de Lallange",
+    "morada": "156 rue de Luxembourg",
+    "cp": "4222",
+    "local": "Esch-Sur-Alzette",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-lallange",
+    "lat": 49.50674,
+    "lon": 5.98902
+   },
+   {
+    "nome": "Pharmacie Thilges",
+    "morada": "BP 49",
+    "cp": "9001",
+    "local": "Ettelbrück",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-thilges",
+    "lat": 49.8508,
+    "lon": 6.08975
+   },
+   {
+    "nome": "Pharmacie de Kehlen",
+    "morada": "2a, rue de Nospelt",
+    "cp": "8283",
+    "local": "Kehlen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-kehlen",
+    "lat": 49.67065,
+    "lon": 6.03529
+   },
+   {
+    "nome": "Pharmacie Merl Place de France",
+    "morada": "145 avenue du Dix Septembre",
+    "cp": "2551",
+    "local": "Luxembourg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-merl-place-de-france",
+    "lat": 49.60873,
+    "lon": 6.11633
+   },
+   {
+    "nome": "Pharmacie de Soleuvre",
+    "morada": "2 rue Emile Mayrisch",
+    "cp": "4470",
+    "local": "Soleuvre",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-soleuvre",
+    "lat": 49.52323,
+    "lon": 5.93215
+   },
+   {
+    "nome": "Pharmacie Grotenrath",
+    "morada": "25 rue des Tondeurs",
+    "cp": "9570",
+    "local": "Wiltz",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-grotenrath",
+    "lat": 49.96548,
+    "lon": 5.9356
    }
   ]
  }
