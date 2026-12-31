@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T15:24+01:00",
+ "atualizado": "2027-01-01T00:28+01:00",
  "fonte": "pharmacie.lu",
  "dias": {
   "2026-12-31": [
@@ -328,6 +328,374 @@
     "url": "https://pharmacie.lu/pharmacie/pharmacie-des-terres.rouges",
     "lat": 49.49386,
     "lon": 5.98316
+   },
+   {
+    "nome": "Pharmacie Thilges",
+    "morada": "BP 49",
+    "cp": "9001",
+    "local": "Ettelbrück",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-thilges",
+    "lat": 49.8508,
+    "lon": 6.08975
+   },
+   {
+    "nome": "Pharmacie de Kehlen",
+    "morada": "2a, rue de Nospelt",
+    "cp": "8283",
+    "local": "Kehlen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-kehlen",
+    "lat": 49.67065,
+    "lon": 6.03529
+   },
+   {
+    "nome": "Pharmacie Merl Place de France",
+    "morada": "145 avenue du Dix Septembre",
+    "cp": "2551",
+    "local": "Luxembourg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-merl-place-de-france",
+    "lat": 49.60873,
+    "lon": 6.11633
+   },
+   {
+    "nome": "Pharmacie de Soleuvre",
+    "morada": "2 rue Emile Mayrisch",
+    "cp": "4470",
+    "local": "Soleuvre",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-soleuvre",
+    "lat": 49.52323,
+    "lon": 5.93215
+   },
+   {
+    "nome": "Pharmacie Grotenrath",
+    "morada": "25 rue des Tondeurs",
+    "cp": "9570",
+    "local": "Wiltz",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-grotenrath",
+    "lat": 49.96548,
+    "lon": 5.9356
+   }
+  ],
+  "2027-01-04": [
+   {
+    "nome": "Pharmacie de Colmar-Berg",
+    "morada": "35 avenue Gordon Smith",
+    "cp": "7740",
+    "local": "Colmar-Berg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-colmar-berg",
+    "lat": 49.80806,
+    "lon": 6.09393
+   },
+   {
+    "nome": "Pharmacie de Lallange",
+    "morada": "156 rue de Luxembourg",
+    "cp": "4222",
+    "local": "Esch-Sur-Alzette",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-lallange",
+    "lat": 49.50674,
+    "lon": 5.98902
+   },
+   {
+    "nome": "Pharmacie de Larochette",
+    "morada": "7 rue de Medernach",
+    "cp": "7619",
+    "local": "Larochette",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-larochette",
+    "lat": 49.78455,
+    "lon": 6.22022
+   },
+   {
+    "nome": "Pharmacie du Kirchberg",
+    "morada": "13 rue Edward Steichen",
+    "cp": "2540",
+    "local": "Luxembourg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-du-kirchberg",
+    "lat": 49.63171,
+    "lon": 6.17468
+   },
+   {
+    "nome": "Pharmacie de Niederanven",
+    "morada": "77 rue Laach",
+    "cp": "6945",
+    "local": "Niederanven",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-niederanven",
+    "lat": 49.65738,
+    "lon": 6.24931
+   },
+   {
+    "nome": "Pharmacie de Niederkorn",
+    "morada": "13 rue de l'Ecole",
+    "cp": "4551",
+    "local": "Niederkorn",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-niederkorn",
+    "lat": 49.53662,
+    "lon": 5.88994
+   },
+   {
+    "nome": "Pharmacie de Rédange",
+    "morada": "20, rue de la piscine",
+    "cp": "8508",
+    "local": "Redange-Sur-Attert",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-redange",
+    "lat": 49.76815,
+    "lon": 5.89491
+   },
+   {
+    "nome": "Pharmacie du Soleil",
+    "morada": "2 rue Denis Netgen",
+    "cp": "3858",
+    "local": "Schifflange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-du-soleil",
+    "lat": 49.50834,
+    "lon": 6.01935
+   },
+   {
+    "nome": "Pharmacie de Walferdange",
+    "morada": "16 route de Diekirch",
+    "cp": "7220",
+    "local": "Walferdange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-walferdange",
+    "lat": 49.65913,
+    "lon": 6.13149
+   }
+  ],
+  "2027-01-05": [
+   {
+    "nome": "Pharmacie de Colmar-Berg",
+    "morada": "35 avenue Gordon Smith",
+    "cp": "7740",
+    "local": "Colmar-Berg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-colmar-berg",
+    "lat": 49.80806,
+    "lon": 6.09393
+   },
+   {
+    "nome": "Pharmacie des Terres Rouges",
+    "morada": "15 avenue de la Gare",
+    "cp": "4131",
+    "local": "Esch-Sur-Alzette",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-des-terres.rouges",
+    "lat": 49.49386,
+    "lon": 5.98316
+   },
+   {
+    "nome": "Pharmacie de Larochette",
+    "morada": "7 rue de Medernach",
+    "cp": "7619",
+    "local": "Larochette",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-larochette",
+    "lat": 49.78455,
+    "lon": 6.22022
+   },
+   {
+    "nome": "Pharmacie de Limpertsberg",
+    "morada": "1 avenue Victor Hugo",
+    "cp": "1750",
+    "local": "Luxembourg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-limpertsberg",
+    "lat": 49.61851,
+    "lon": 6.12493
+   },
+   {
+    "nome": "Pharmacie de Niederanven",
+    "morada": "77 rue Laach",
+    "cp": "6945",
+    "local": "Niederanven",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-niederanven",
+    "lat": 49.65738,
+    "lon": 6.24931
+   },
+   {
+    "nome": "Pharmacie de Niederkorn",
+    "morada": "13 rue de l'Ecole",
+    "cp": "4551",
+    "local": "Niederkorn",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-niederkorn",
+    "lat": 49.53662,
+    "lon": 5.88994
+   },
+   {
+    "nome": "Pharmacie de Rédange",
+    "morada": "20, rue de la piscine",
+    "cp": "8508",
+    "local": "Redange-Sur-Attert",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-redange",
+    "lat": 49.76815,
+    "lon": 5.89491
+   },
+   {
+    "nome": "Pharmacie du Soleil",
+    "morada": "2 rue Denis Netgen",
+    "cp": "3858",
+    "local": "Schifflange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-du-soleil",
+    "lat": 49.50834,
+    "lon": 6.01935
+   },
+   {
+    "nome": "Pharmacie de Walferdange",
+    "morada": "16 route de Diekirch",
+    "cp": "7220",
+    "local": "Walferdange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-walferdange",
+    "lat": 49.65913,
+    "lon": 6.13149
+   }
+  ],
+  "2027-01-06": [
+   {
+    "nome": "Hesper Apdikt",
+    "morada": "9, rue Albert Bousser",
+    "cp": "5894",
+    "local": "Alzingen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/hesperapdikt",
+    "lat": 49.57079,
+    "lon": 6.16211
+   },
+   {
+    "nome": "Pharmacie Pesoni",
+    "morada": "25 avenue Gr.-D.Charlotte",
+    "cp": "3441",
+    "local": "Dudelange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-pesoni",
+    "lat": 49.47991,
+    "lon": 6.0894
+   },
+   {
+    "nome": "Pharmacie Goebel",
+    "morada": "121, ROUTE DE LUXEMBOURG",
+    "cp": "6562",
+    "local": "Echternach",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-goebel",
+    "lat": 49.80524,
+    "lon": 6.40549
+   },
+   {
+    "nome": "Pharmacie du Benelux",
+    "morada": "9, Place du Benelux",
+    "cp": "4027",
+    "local": "Esch-Sur-Alzette",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-du-benelux",
+    "lat": 49.49596,
+    "lon": 5.98503
+   },
+   {
+    "nome": "Pharmacie Thilges",
+    "morada": "BP 49",
+    "cp": "9001",
+    "local": "Ettelbrück",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-thilges",
+    "lat": 49.8508,
+    "lon": 6.08975
+   },
+   {
+    "nome": "Pharmacie de Kehlen",
+    "morada": "2a, rue de Nospelt",
+    "cp": "8283",
+    "local": "Kehlen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-kehlen",
+    "lat": 49.67065,
+    "lon": 6.03529
+   },
+   {
+    "nome": "Pharmacie de Belair",
+    "morada": "14 avenue du X Septembre",
+    "cp": "2550",
+    "local": "Luxembourg",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-belair",
+    "lat": 49.61128,
+    "lon": 6.1298
+   },
+   {
+    "nome": "Pharmacie de Soleuvre",
+    "morada": "2 rue Emile Mayrisch",
+    "cp": "4470",
+    "local": "Soleuvre",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-soleuvre",
+    "lat": 49.52323,
+    "lon": 5.93215
+   },
+   {
+    "nome": "Pharmacie Grotenrath",
+    "morada": "25 rue des Tondeurs",
+    "cp": "9570",
+    "local": "Wiltz",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-grotenrath",
+    "lat": 49.96548,
+    "lon": 5.9356
+   }
+  ],
+  "2027-01-07": [
+   {
+    "nome": "Hesper Apdikt",
+    "morada": "9, rue Albert Bousser",
+    "cp": "5894",
+    "local": "Alzingen",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/hesperapdikt",
+    "lat": 49.57079,
+    "lon": 6.16211
+   },
+   {
+    "nome": "Pharmacie Pesoni",
+    "morada": "25 avenue Gr.-D.Charlotte",
+    "cp": "3441",
+    "local": "Dudelange",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-pesoni",
+    "lat": 49.47991,
+    "lon": 6.0894
+   },
+   {
+    "nome": "Pharmacie Goebel",
+    "morada": "121, ROUTE DE LUXEMBOURG",
+    "cp": "6562",
+    "local": "Echternach",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-goebel",
+    "lat": 49.80524,
+    "lon": 6.40549
+   },
+   {
+    "nome": "Pharmacie de Lallange",
+    "morada": "156 rue de Luxembourg",
+    "cp": "4222",
+    "local": "Esch-Sur-Alzette",
+    "tel": "",
+    "url": "https://pharmacie.lu/pharmacie/pharmacie-de-lallange",
+    "lat": 49.50674,
+    "lon": 5.98902
    },
    {
     "nome": "Pharmacie Thilges",
